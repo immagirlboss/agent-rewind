@@ -16,3 +16,33 @@ jobs:
       - run: PYTHONPATH=src uv run python -m agent_rewind export
       - run: git diff --exit-code demo
       - run: PYTHONPATH=src uv run python benchmarks/profile.py tree --files 100 --rounds 2
+
+      - name: Smoke-test the static replay in Chrome
+        run: |
+          node --check demo/app.js
+          google-chrome --headless --disable-gpu --dump-dom "file://$PWD/demo/index.html" > "$RUNNER_TEMP/replay.html"
+          grep -F '2 affected files' "$RUNNER_TEMP/replay.html"
+          grep -F '0 affected files' "$RUNNER_TEMP/replay.html"
+          grep -F 'Restored &amp; verified' "$RUNNER_TEMP/replay.html"
+
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo
+      - id: publish
+        uses: actions/deploy-pages@v4

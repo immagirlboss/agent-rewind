@@ -1,10 +1,12 @@
 # Agent Rewind
 
-**Recover an AI agent's workspace after a policy violation without losing unrelated developer edits.**
+[![CI and Pages](https://github.com/immagirlboss/agent-rewind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/immagirlboss/agent-rewind/actions/workflows/ci.yml) &nbsp; **[Run the interactive demo ↗](https://immagirlboss.github.io/agent-rewind/)** &nbsp; · &nbsp; [Storage engine](src/agent_rewind/cas_store.py) &nbsp; · &nbsp; [Failure tests](tests/test_recovery.py) &nbsp; · &nbsp; [Benchmarks](#measured-results)
 
-A maintenance agent deletes a file, edits a configuration, then tries to read a secret. Blocking that last read leaves the first two changes in place. Agent Rewind records who changed each path and lets the caller choose between a verified full restore and a selective rollback that flags overlapping edits for review.
+An agent edits two files before a policy blocks access to a secret. Stopping the agent leaves both edits in place. **Agent Rewind** restores a verified snapshot or rolls back only the agent’s changes, flagging shared edits for review.
 
-[30-second replay](demo/index.html) · [Storage engine](src/agent_rewind/cas_store.py) · [Failure tests](tests/test_recovery.py) · [Raw measurements](benchmarks/)
+[![Replay showing two affected files after denial and zero after verified rewind](docs/replay.gif)](https://immagirlboss.github.io/agent-rewind/)
+
+The [30-second replay](https://immagirlboss.github.io/agent-rewind/) compares four incidents and two benign controls. In a separate 100,000-file benchmark, median snapshot time was **47.45 ms** and a single verified restore took **1.85 s**.
 
 ## Try it locally
 
