@@ -1,0 +1,18 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run pytest --cov=agent_rewind --cov-fail-under=80
+      - run: PYTHONPATH=src uv run python -m agent_rewind export
+      - run: git diff --exit-code demo
+      - run: PYTHONPATH=src uv run python benchmarks/profile.py tree --files 100 --rounds 2

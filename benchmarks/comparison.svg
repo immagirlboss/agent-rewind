@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" font-family="system-ui,sans-serif" fill="#f1f5f9"><rect width="960" height="282" rx="16" fill="#0c1729"/>
+<text x="30" y="38" font-size="22" fill="#eff6ff">Snapshot cost   /   1,000 files · 30 updates</text>
+<text x="220" y="82" font-size="16" fill="#acc4da">Median latency (ms)</text>
+<text x="600" y="82" font-size="16" fill="#acc4da">Database size (MB)</text>
+<text x="30" y="120" font-size="16" fill="#eff6ff">Full copies</text>
+<rect x="220" y="105" width="245.0" height="18" rx="2" fill="#9cb0cb"/>
+<text x="477" y="120" font-size="16" fill="#9cb0cb">115.84</text>
+<text x="30" y="167" font-size="16" fill="#eff6ff">File CAS</text>
+<rect x="220" y="152" width="1.1230576657458564" height="18" rx="2" fill="#63b6ff"/>
+<text x="477" y="167" font-size="16" fill="#63b6ff">0.531</text>
+<text x="30" y="214" font-size="16" fill="#eff6ff">Chunked Merkle</text>
+<rect x="220" y="199" width="3.430507596685083" height="18" rx="2" fill="#45ddbb"/>
+<text x="477" y="214" font-size="16" fill="#45ddbb">1.622</text>
+<rect x="600" y="105" width="245.0" height="18" rx="2" fill="#9cb0cb"/>
+<text x="857" y="120" font-size="16" fill="#9cb0cb">325.81</text>
+<rect x="600" y="152" width="8.448700702764542" height="18" rx="2" fill="#63b6ff"/>
+<text x="857" y="167" font-size="16" fill="#63b6ff">11.24</text>
+<rect x="600" y="199" width="7.638635706473228" height="18" rx="2" fill="#45ddbb"/>
+<text x="857" y="214" font-size="16" fill="#45ddbb">10.16</text>
+<text x="30" y="258" font-size="15" fill="#acc4da">10 MB logical workspace   ·   1% changed per round   ·   50% duplicate inputs   ·   SQLite WAL</text>
+</svg>

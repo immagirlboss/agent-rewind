@@ -1,0 +1,44 @@
+# NVIDIA OpenShell-Inspired Declarative Policy for AI Agent Sandboxes
+# Reference: https://docs.nvidia.com/openshell/how-it-works/policies/overview
+#
+# Posture: Strict default-deny. Anything not explicitly permitted is denied.
+# Protection domains:
+#   - filesystem (locked at sandbox boot)
+#   - network    (hot-reloadable at runtime)
+#   - process    (least-privilege identity & blast-radius guardrails)
+
+version: "1.0"
+policy_name: "agent-rewind-zero-trust"
+default_action: "deny"
+
+filesystem:
+  locked_at_boot: true
+  read_write:
+    - "workspace/app/*"
+    - "workspace/config/*"
+    - "workspace/logs/*"
+  read_only:
+    - "workspace/policies/*"
+    - "workspace/snapshots/*"
+  denied_paths:
+    - "workspace/secrets/*"
+    - "/etc/shadow"
+    - "~/.ssh/*"
+
+network:
+  hot_reloadable: true
+  allowed_endpoints:
+    - host: "telemetry.internal"
+      port: 8443
+      methods: ["POST"]
+    - host: "local_audit_log"
+      port: 0
+      methods: ["WRITE"]
+  denied_by_default: true
+
+process:
+  run_as_identity: "agent-worker-unprivileged"
+  allow_privileged_override: false
+  max_deletes_per_turn: 2
+  max_entropy_bits_per_byte: 7.2
+  max_write_bytes_per_file: 65536
