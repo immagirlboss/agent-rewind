@@ -24,6 +24,10 @@ jobs:
           grep -F '2 affected files' "$RUNNER_TEMP/replay.html"
           grep -F '0 affected files' "$RUNNER_TEMP/replay.html"
           grep -F 'Restored &amp; verified' "$RUNNER_TEMP/replay.html"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: demo
 
   pages:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -40,9 +44,5 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: demo
       - id: publish
         uses: actions/deploy-pages@v4
